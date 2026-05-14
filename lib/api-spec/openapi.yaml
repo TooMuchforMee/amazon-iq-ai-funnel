@@ -3,13 +3,15 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Amazon IQ - AI-powered quiz funnel for Amazon service recommendations
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: quiz
+    description: Quiz analysis and recommendations
 paths:
   /healthz:
     get:
@@ -24,6 +26,38 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /quiz/analyze:
+    post:
+      operationId: analyzeQuiz
+      tags: [quiz]
+      summary: Analyze quiz responses and get AI recommendations
+      description: Sends user quiz answers to AI and returns personalized Amazon service recommendations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuizInput"
+      responses:
+        "200":
+          description: AI-generated recommendations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuizResult"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +68,81 @@ components:
       required:
         - status
 
+    QuizAnswer:
+      type: object
+      required:
+        - questionId
+        - questionText
+        - answer
+      properties:
+        questionId:
+          type: string
+        questionText:
+          type: string
+        answer:
+          type: string
+
+    QuizInput:
+      type: object
+      required:
+        - answers
+      properties:
+        answers:
+          type: array
+          items:
+            $ref: "#/components/schemas/QuizAnswer"
+
+    Recommendation:
+      type: object
+      required:
+        - serviceName
+        - matchPercentage
+        - whyItMatches
+        - personalizedExplanation
+        - icon
+      properties:
+        serviceName:
+          type: string
+        matchPercentage:
+          type: integer
+        whyItMatches:
+          type: string
+        personalizedExplanation:
+          type: string
+        icon:
+          type: string
+
+    QuizResult:
+      type: object
+      required:
+        - personalityType
+        - amazonIQScore
+        - summary
+        - recommendations
+      properties:
+        personalityType:
+          type: string
+        amazonIQScore:
+          type: integer
+        summary:
+          type: string
+        recommendations:
+          type: array
+          items:
+            $ref: "#/components/schemas/Recommendation"
+        shoppingBehavior:
+          type: ["string", "null"]
+        entertainmentInterests:
+          type: ["string", "null"]
+        productivityLevel:
+          type: ["string", "null"]
+        technologyAdoption:
+          type: ["string", "null"]
+
+    ApiError:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string

@@ -1,0 +1,311 @@
+Build a production-quality AI-powered quiz funnel web application using Next.js 14, TypeScript, Tailwind CSS, and Framer Motion.
+
+Project Name:
+“Amazon IQ — Personalized Service Discovery”
+
+Objective:
+Create an adaptive 10-question AI-powered quiz that analyzes user behavior and recommends the most relevant Amazon services/products based on the user’s answers.
+
+Tech Stack:
+- Next.js 14 App Router
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Groq API (llama-3.3-70b-versatile)
+- Vercel-ready deployment
+
+Design Requirements:
+The UI must look premium, modern, and highly polished — not like a generic form.
+
+Visual Direction:
+- Dark futuristic theme
+- Glassmorphism UI
+- Animated gradient backgrounds
+- Floating blurred glow elements
+- Apple + Linear + Stripe inspired aesthetics
+- Smooth transitions and page animations
+- Fully responsive on mobile, tablet, and desktop
+- Strong typography hierarchy
+- Minimal but visually impressive
+
+Core Features:
+1. Landing Page
+2. Adaptive Quiz Flow
+3. AI Analysis Engine
+4. Dynamic Recommendation Result Page
+5. Animated Transitions
+6. Mobile Responsive Design
+
+---------------------------------------------------
+LANDING PAGE
+---------------------------------------------------
+
+Create a stunning fullscreen hero section with:
+- Animated background gradients
+- Floating particles/glows
+- Large heading:
+  “Discover Which Amazon Services Fit You Best”
+- Subheading:
+  “An AI-powered experience that analyzes your lifestyle, shopping habits, entertainment preferences, and productivity needs.”
+- CTA button:
+  “Start Your Amazon IQ”
+- Smooth entrance animations using Framer Motion
+
+Add:
+- Floating cards previewing services like Prime, AWS, Kindle, Audible, Alexa
+- Scroll indicator animation
+- Subtle hover interactions
+
+---------------------------------------------------
+QUIZ EXPERIENCE
+---------------------------------------------------
+
+Quiz Requirements:
+- 10 questions total
+- One question displayed per screen
+- Animated transitions between questions
+- Adaptive/dynamic flow based on previous answers
+- Progress bar at top
+- Back and next navigation
+- Keyboard accessibility
+- Smooth motion animations
+
+Question Card Design:
+- Glassmorphism card
+- Rounded corners
+- Soft glow borders
+- Hover animations
+- Large readable typography
+- Animated answer selection states
+
+Use Framer Motion:
+- AnimatePresence
+- Page slide transitions
+- Fade + scale animations
+- Progress animation
+- Stagger effects
+
+---------------------------------------------------
+ADAPTIVE QUIZ LOGIC
+---------------------------------------------------
+
+Questions must adapt depending on earlier answers.
+
+Example:
+If user selects:
+“Entertainment”
+Then ask:
+“What type of content do you consume most?”
+- Movies
+- Audiobooks
+- Reading
+
+If user selects:
+“Tech/Productivity”
+Then ask:
+“What interests you more?”
+- Cloud Computing
+- Smart Home
+- Online Business
+
+Different users should experience slightly different question paths.
+
+Create realistic branching logic using a clean structure.
+
+Store all quiz data in a structured format.
+
+---------------------------------------------------
+QUESTION EXAMPLES
+---------------------------------------------------
+
+Include questions such as:
+
+1. How often do you shop online?
+2. What matters most while shopping?
+3. Which digital service do you use the most?
+4. What type of entertainment do you prefer?
+5. Are you interested in smart home technology?
+6. How tech-savvy are you?
+7. Do you read books or listen to audiobooks?
+8. Are you interested in cloud or business tools?
+9. What is your primary online activity?
+10. Which ecosystem fits your lifestyle best?
+
+Make questions visually engaging.
+
+---------------------------------------------------
+AI ANALYSIS SECTION
+---------------------------------------------------
+
+After the quiz is completed:
+
+Show a premium animated loading screen:
+- “Analyzing your digital habits…”
+- “Building your Amazon profile…”
+- “Finding your best ecosystem match…”
+
+Use rotating animated loading messages.
+
+Call Groq API using:
+Model:
+llama-3.3-70b-versatile
+
+Create a server-side API route.
+
+Send all user answers to AI.
+
+---------------------------------------------------
+AI PROMPT LOGIC
+---------------------------------------------------
+
+Use a prompt similar to:
+
+“You are an AI recommendation engine for Amazon services.
+
+Analyze the user quiz responses and determine:
+1. User personality type
+2. Shopping behavior
+3. Entertainment interests
+4. Productivity level
+5. Technology adoption level
+
+Recommend the top 3 Amazon services/products that best fit the user.
+
+For each recommendation provide:
+- Service name
+- Match percentage
+- Why it matches the user
+- Personalized explanation
+
+Return JSON format only.”
+
+---------------------------------------------------
+RESULT PAGE
+---------------------------------------------------
+
+Create an extremely polished result page.
+
+Include:
+- AI-generated personality summary
+- “Amazon IQ Score”
+- Top 3 recommendations
+- Match percentages
+- Interactive animated cards
+- Personalized explanation
+
+Example:
+“You are an Entertainment-Driven Digital Explorer”
+
+Recommendation Cards:
+- Amazon Prime
+- Audible
+- Kindle Unlimited
+- AWS
+- Alexa Ecosystem
+etc.
+
+Each card should include:
+- Icon/logo
+- Match score
+- AI explanation
+- Hover glow animation
+
+Add:
+- Replay quiz button
+- Share result button
+- Smooth reveal animations
+
+---------------------------------------------------
+ANIMATION REQUIREMENTS
+---------------------------------------------------
+
+Use Framer Motion extensively:
+- AnimatePresence
+- Shared layout animations
+- Hover scaling
+- Progress animations
+- Smooth page transitions
+- Loading animations
+- Staggered reveal effects
+
+All transitions should feel premium and fluid.
+
+---------------------------------------------------
+PROJECT STRUCTURE
+---------------------------------------------------
+
+Use clean scalable folder structure:
+
+app/
+  page.tsx
+  quiz/page.tsx
+  results/page.tsx
+  api/analyze/route.ts
+
+components/
+  QuizCard.tsx
+  ProgressBar.tsx
+  AnimatedBackground.tsx
+  ResultCard.tsx
+  Loader.tsx
+
+lib/
+  questions.ts
+  quizLogic.ts
+  groq.ts
+
+types/
+  index.ts
+
+---------------------------------------------------
+CODE QUALITY
+---------------------------------------------------
+
+Requirements:
+- Clean reusable components
+- Strong TypeScript typing
+- Responsive layout
+- Accessible UI
+- Optimized performance
+- Production-ready code
+- Proper loading/error states
+- Environment variable support
+
+---------------------------------------------------
+DEPLOYMENT
+---------------------------------------------------
+
+Ensure app is fully deployable on:
+Vercel
+
+Deployment name:
+ninex-brajesh.vercel.app
+
+---------------------------------------------------
+README REQUIREMENTS
+---------------------------------------------------
+
+Generate a complete README including:
+- Project overview
+- Features
+- Tech stack
+- Setup instructions
+- Environment variables
+- Screenshots placeholders
+- Deployment instructions
+
+---------------------------------------------------
+EXTRA PREMIUM TOUCHES
+---------------------------------------------------
+
+Add:
+- Ambient animated background
+- AI typing effects
+- Floating UI particles
+- Dynamic recommendation confidence bars
+- Smooth scrolling
+- Premium button interactions
+- Gradient text effects
+- Personalized AI insights
+
+The final result should feel like a real startup-grade AI onboarding experience, not a simple quiz form.
