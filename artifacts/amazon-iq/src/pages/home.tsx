@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ShoppingBag, Cloud, Play, Headphones, BookOpen, Zap } from "lucide-react";
-import CursorGradient from "@/components/CursorGradient";
+import OrbitalBackground from "@/components/OrbitalBackground";
 import HeroHeading from "@/components/HeroHeading";
 
 const FLOATING_CARDS = [
@@ -15,7 +15,7 @@ const FLOATING_CARDS = [
 export default function Home() {
   return (
     <main className="flex-1 flex flex-col items-center justify-center p-6 min-h-[100dvh] relative overflow-hidden">
-      <CursorGradient />
+      <OrbitalBackground />
 
       {/* Floating service cards */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-[1]">

@@ -1,0 +1,83 @@
+Update only the homepage background design to a premium futuristic cosmic/orbital style inspired by modern SaaS landing pages like Linear, Workly, Stripe, and Vercel.
+
+IMPORTANT:
+- Keep ALL existing content exactly the same.
+- Do NOT change:
+  - headline text
+  - buttons
+  - cards
+  - icons
+  - layout
+  - spacing
+  - typography
+  - content structure
+- ONLY redesign the background.
+
+BACKGROUND STYLE:
+Create a dark futuristic space-inspired background with:
+- deep navy + indigo + violet + purple tones
+- soft glowing gradients
+- concentric orbital arc/ring elements behind the hero content
+- ambient cosmic atmosphere
+- subtle glowing particles/stars
+- cinematic lighting
+- layered depth effects
+
+BACKGROUND ELEMENTS:
+1. Large soft radial glow behind the center heading
+2. Multiple semi-transparent concentric orbital arcs
+3. Tiny glowing orbit dots placed on the arcs
+4. Soft vignette around screen edges
+5. Floating tiny particles/stars
+6. Subtle top-left spotlight glow
+7. Layered gradient overlays for depth
+
+VISUAL FEEL:
+- premium AI startup aesthetic
+- futuristic but minimal
+- elegant and cinematic
+- smooth and immersive
+- similar to Workly hero backgrounds
+- should feel expensive and modern
+
+COLOR PALETTE:
+- #080B1A
+- #111633
+- #1B1F4D
+- #2B1C6A
+- #5126D6
+- #7B4DFF
+
+ANIMATION REQUIREMENTS:
+Add very subtle motion:
+- orbit dots slowly moving around arcs
+- soft pulsing glow
+- slow floating particles
+- gentle background breathing animation
+- all animations must remain subtle and premium
+
+TECH REQUIREMENTS:
+- Use Tailwind CSS
+- Use Framer Motion for subtle animations
+- Use absolute positioning
+- Use radial-gradient and conic-gradient
+- Use blur effects for glow
+- Use pointer-events-none
+- Ensure full responsiveness
+- Ensure excellent performance
+
+IMPLEMENTATION:
+Create reusable component:
+components/OrbitalBackground.tsx
+
+LAYER STRUCTURE:
+1. Base dark gradient
+2. Soft spotlight glow
+3. Orbital rings/arcs
+4. Orbit dots
+5. Particle layer
+6. Vignette overlay
+7. Existing homepage content
+
+FINAL GOAL:
+Transform the homepage background into a premium cinematic cosmic UI while keeping the current hero section and all existing UI elements unchanged.
