@@ -1,20 +1,20 @@
 import { Link } from "wouter";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ShoppingBag, Cloud, Play, Headphones, BookOpen, Zap } from "lucide-react";
 import CursorGradient from "@/components/CursorGradient";
+import HeroHeading from "@/components/HeroHeading";
 
 const FLOATING_CARDS = [
-  { icon: Play,      label: "Prime Video", color: "#60a5fa", x: "8%",  y: "22%", delay: 0 },
-  { icon: Cloud,     label: "AWS",         color: "#f97316", x: "80%", y: "18%", delay: 0.15 },
-  { icon: Headphones,label: "Audible",     color: "#a78bfa", x: "6%",  y: "65%", delay: 0.3 },
-  { icon: BookOpen,  label: "Kindle",      color: "#34d399", x: "82%", y: "60%", delay: 0.45 },
-  { icon: Zap,       label: "Alexa",       color: "#22d3ee", x: "50%", y: "88%", delay: 0.6 },
+  { icon: Play,       label: "Prime Video", color: "#60a5fa", x: "5%",  y: "20%", delay: 0 },
+  { icon: Cloud,      label: "AWS",         color: "#f97316", x: "79%", y: "16%", delay: 0.15 },
+  { icon: Headphones, label: "Audible",     color: "#a78bfa", x: "4%",  y: "63%", delay: 0.3 },
+  { icon: BookOpen,   label: "Kindle",      color: "#34d399", x: "81%", y: "58%", delay: 0.45 },
+  { icon: Zap,        label: "Alexa",       color: "#22d3ee", x: "48%", y: "90%", delay: 0.6 },
 ];
 
 export default function Home() {
   return (
     <main className="flex-1 flex flex-col items-center justify-center p-6 min-h-[100dvh] relative overflow-hidden">
-      {/* Cursor gradient — sits below everything */}
       <CursorGradient />
 
       {/* Floating service cards */}
@@ -26,16 +26,16 @@ export default function Home() {
 
       {/* Hero content */}
       <motion.div
-        initial={{ opacity: 0, y: 28 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 max-w-3xl w-full text-center flex flex-col items-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4 }}
+        className="relative z-10 max-w-3xl w-full text-center flex flex-col items-center gap-0"
       >
         {/* Badge */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          initial={{ opacity: 0, scale: 0.88, y: -8 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
           className="mb-8 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-sm font-medium text-muted-foreground"
         >
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -44,30 +44,25 @@ export default function Home() {
 
         {/* Icon mark */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.75 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
+          transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          whileHover={{ scale: 1.09, rotate: 4 }}
           className="mb-8 w-20 h-20 bg-card border border-white/10 rounded-2xl flex items-center justify-center electric-glow mx-auto"
-          whileHover={{ scale: 1.08, rotate: 3 }}
         >
           <ShoppingBag className="w-10 h-10 text-primary" />
         </motion.div>
 
-        {/* Headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 text-gradient leading-[1.05]"
-        >
-          Discover Which Amazon Services Fit You Best
-        </motion.h1>
+        {/* Premium animated heading */}
+        <div className="mb-8 w-full">
+          <HeroHeading />
+        </div>
 
         {/* Subheading */}
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
+          transition={{ duration: 0.7, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed"
         >
           An AI-powered experience that analyzes your lifestyle, shopping habits,
@@ -78,16 +73,15 @@ export default function Home() {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
+          transition={{ duration: 0.6, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
           <Link href="/quiz" className="inline-block">
             <motion.button
-              whileHover={{ scale: 1.05 }}
+              whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.97 }}
               className="relative overflow-hidden bg-primary text-primary-foreground font-semibold px-10 py-4 rounded-full text-lg electric-glow group"
               data-testid="button-start-quiz"
             >
-              {/* Shimmer sweep on hover */}
               <motion.span
                 className="absolute inset-0 -skew-x-12 bg-white/15 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700 ease-in-out"
               />
@@ -96,20 +90,28 @@ export default function Home() {
           </Link>
         </motion.div>
 
-        {/* Scroll hint */}
+        {/* Scroll indicator */}
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 0.4 }}
-          transition={{ delay: 1.2, duration: 0.6 }}
-          className="mt-16 flex flex-col items-center gap-1"
+          animate={{ opacity: 0.35 }}
+          transition={{ delay: 1.4, duration: 0.8 }}
+          className="mt-14 flex flex-col items-center"
         >
           <motion.div
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            className="w-0.5 h-8 bg-gradient-to-b from-white/0 via-white/50 to-white/0 rounded-full"
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="w-0.5 h-8 bg-gradient-to-b from-white/0 via-white/60 to-white/0 rounded-full"
           />
         </motion.div>
       </motion.div>
+
+      {/* Gradient animation keyframes */}
+      <style>{`
+        @keyframes gradientSlide {
+          0%   { background-position: 0% center; }
+          100% { background-position: 200% center; }
+        }
+      `}</style>
     </main>
   );
 }
@@ -137,7 +139,7 @@ function FloatingCard({
     <motion.div
       initial={{ opacity: 0, scale: 0.7, y: 20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.7, delay: 0.6 + delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.7, delay: 0.7 + delay, ease: [0.22, 1, 0.36, 1] }}
       style={{ position: "absolute", left: x, top: y }}
       className="hidden md:block"
     >

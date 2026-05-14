@@ -1,0 +1,168 @@
+Upgrade the hero heading section to feel ultra-premium and visually artistic like modern luxury startup websites.
+
+The current center text looks too flat and basic.
+
+I want the heading to have:
+- multi-color animated gradients
+- highlighted words
+- elegant typography contrast
+- hover-reactive interactions
+- cinematic glow effects
+- layered text styling similar to luxury branding websites
+
+Reference Style:
+Use inspiration similar to:
+- luxury healthcare websites
+- premium AI startups
+- modern editorial typography
+- gradient serif + sans-serif mixed typography
+
+---------------------------------------------------
+HEADING REDESIGN
+---------------------------------------------------
+
+Current Heading:
+“Discover Which Amazon Services Fit You Best”
+
+Transform it into a visually dynamic typography experience.
+
+Requirements:
+- Highlight important words using animated gradients
+- Use different font weights/styles for emphasis
+- Add subtle italic styling for selected words
+- Create visual rhythm in typography
+
+Example structure:
+Discover Which
+Amazon Services
+Fit You Best
+
+Where:
+- “Amazon”
+- “Services”
+- “Best”
+
+have animated gradient fills.
+
+---------------------------------------------------
+GRADIENT TEXT EFFECT
+---------------------------------------------------
+
+Add premium animated gradient text using:
+- background-clip: text
+- text-transparent
+- animated gradient movement
+
+Gradient colors:
+- cyan
+- blue
+- purple
+- pink
+- soft orange accents
+
+The gradient should slowly animate horizontally.
+
+Add:
+- soft glow behind highlighted words
+- subtle blur lighting
+- layered opacity shadows
+
+---------------------------------------------------
+TYPOGRAPHY
+---------------------------------------------------
+
+Use a combination of:
+- bold modern sans-serif
+- elegant italic serif for highlighted words
+
+Typography should feel:
+- luxurious
+- futuristic
+- editorial
+- high-end
+
+Add:
+- tighter line-height
+- balanced spacing
+- responsive scaling
+
+---------------------------------------------------
+HOVER INTERACTIONS
+---------------------------------------------------
+
+Add advanced hover effects on the heading:
+
+When hovering highlighted words:
+- gradient shifts dynamically
+- text slightly scales
+- glow intensity increases
+- nearby blur reacts subtly
+- shimmer effect passes through text
+
+Use Framer Motion for:
+- hover animations
+- smooth transitions
+- spring effects
+
+Hover interactions must feel premium and fluid.
+
+---------------------------------------------------
+ANIMATED TEXT EFFECTS
+---------------------------------------------------
+
+Add:
+- animated text reveal on load
+- staggered word animation
+- fade + upward motion
+- smooth opacity transitions
+
+Optional premium effect:
+- subtle moving light sweep across highlighted text
+- animated shine/glass reflection effect
+
+---------------------------------------------------
+BACKGROUND INTERACTION
+---------------------------------------------------
+
+The heading should react slightly to cursor movement:
+- subtle parallax movement
+- floating depth feel
+- layered lighting interaction
+
+Keep movement elegant and minimal.
+
+---------------------------------------------------
+IMPLEMENTATION DETAILS
+---------------------------------------------------
+
+Create reusable components:
+- HeroHeading.tsx
+- GradientText.tsx
+
+Use:
+- Framer Motion
+- CSS gradients
+- background-clip-text
+- mix-blend effects
+- motion hover animations
+
+---------------------------------------------------
+VISUAL GOAL
+---------------------------------------------------
+
+The hero section should immediately feel:
+- expensive
+- modern
+- interactive
+- startup-grade
+- visually memorable
+
+The typography should become the centerpiece of the homepage instead of looking like plain text.
+
+The final result should resemble premium landing pages from:
+- Linear
+- Stripe
+- Apple
+- Arc Browser
+- luxury editorial websites
+- modern AI startups
