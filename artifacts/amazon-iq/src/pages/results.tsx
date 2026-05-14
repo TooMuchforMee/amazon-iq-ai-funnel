@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Link, useLocation } from "wouter";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { QuizResult } from "@workspace/api-client-react";
-import { ShoppingBag, Cloud, Headphones, BookOpen, Home, Music, Zap, Package, Play } from "lucide-react";
+import { ShoppingBag, Cloud, Headphones, BookOpen, Home, Music, Zap, Package, Play, Share2, Check, Copy } from "lucide-react";
 
 const iconMap: Record<string, React.ElementType> = {
   prime: Play,
@@ -22,6 +22,23 @@ function getServiceIcon(icon: string): React.ElementType {
 export default function Results() {
   const [, setLocation] = useLocation();
   const [result, setResult] = useState<QuizResult | null>(null);
+  const [shareState, setShareState] = useState<"idle" | "copied">("idle");
+
+  const handleShare = useCallback(async () => {
+    if (!result) return;
+    const text = `I just discovered I'm a "${result.personalityType}" with an Amazon IQ Score of ${result.amazonIQScore}! Find out your Amazon personality at Amazon IQ.`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "My Amazon IQ Result", text });
+      } catch {
+        // user cancelled — do nothing
+      }
+    } else {
+      await navigator.clipboard.writeText(text);
+      setShareState("copied");
+      setTimeout(() => setShareState("idle"), 2500);
+    }
+  }, [result]);
 
   useEffect(() => {
     const stored = sessionStorage.getItem("quizResult");
@@ -137,15 +154,38 @@ export default function Results() {
             Retake Quiz
           </button>
         </Link>
-        <button 
-          onClick={() => {
-            navigator.clipboard.writeText(`I'm a ${result.personalityType} with an Amazon IQ of ${result.amazonIQScore}!`);
-            // could add a toast here
-          }}
-          className="px-8 py-4 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-semibold electric-glow w-full sm:w-auto"
+        <motion.button
+          onClick={handleShare}
+          whileTap={{ scale: 0.96 }}
+          className="relative px-8 py-4 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-semibold electric-glow w-full sm:w-auto overflow-hidden"
+          data-testid="button-share"
         >
-          Share Results
-        </button>
+          <AnimatePresence mode="wait" initial={false}>
+            {shareState === "copied" ? (
+              <motion.span
+                key="copied"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                className="flex items-center justify-center gap-2"
+              >
+                <Check className="w-4 h-4" />
+                Copied to clipboard!
+              </motion.span>
+            ) : (
+              <motion.span
+                key="share"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                className="flex items-center justify-center gap-2"
+              >
+                {"share" in navigator ? <Share2 className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                Share Results
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </motion.button>
       </div>
     </div>
   );
