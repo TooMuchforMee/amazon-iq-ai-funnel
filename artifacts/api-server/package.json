@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "export NODE_ENV=development && pnpm run build && pnpm run start",
+    "dev": "npx cross-env NODE_ENV=development PORT=3000 AI_INTEGRATIONS_OPENROUTER_BASE_URL=https://openrouter.ai/api/v1 AI_INTEGRATIONS_OPENROUTER_API_KEY=dummy DATABASE_URL=postgres://user:pass@localhost:5432/db pnpm run build && pnpm run start",
     "build": "node ./build.mjs",
     "start": "node --enable-source-maps ./dist/index.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit"
