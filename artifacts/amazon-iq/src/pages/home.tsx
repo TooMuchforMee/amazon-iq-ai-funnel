@@ -79,7 +79,13 @@ export default function Home() {
             <motion.button
               whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.97 }}
-              className="relative overflow-hidden bg-primary text-primary-foreground font-semibold px-10 py-4 rounded-full text-lg electric-glow group"
+              className="relative overflow-hidden font-semibold px-10 py-4 rounded-full text-lg group border border-white/20 text-white"
+              style={{
+                background: "rgba(0, 220, 255, 0.12)",
+                backdropFilter: "blur(16px)",
+                WebkitBackdropFilter: "blur(16px)",
+                boxShadow: "0 0 24px rgba(0,220,255,0.25), inset 0 1px 0 rgba(255,255,255,0.12)",
+              }}
               data-testid="button-start-quiz"
             >
               <motion.span
